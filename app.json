@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "bsm447-odev-B231210051",
-    "slug": "bsm447-odev-B231210051",
+    "name": "La Cucina",
+    "slug": "la-cucina",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -15,7 +15,8 @@
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+      },
+      "package": "com.b231210051.lacucina"
     },
     "web": {
       "favicon": "./assets/favicon.png"
