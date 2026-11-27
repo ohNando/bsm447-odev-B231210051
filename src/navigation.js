@@ -54,7 +54,7 @@ export function RootStack() {
       <Stack.Screen
         name="Detail"
         component={DetailScreen}
-        options={{ title: 'Tarif' }}
+        options={({ route }) => ({ title: route.params.strMeal })}
       />
     </Stack.Navigator>
   );
