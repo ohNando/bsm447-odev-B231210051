@@ -39,3 +39,9 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# local planning notes (not published)
+docs/
+
+# local AI assistant settings
+.claude/
