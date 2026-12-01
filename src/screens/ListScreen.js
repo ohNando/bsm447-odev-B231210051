@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { FlatList, StyleSheet, View } from 'react-native';
+import { FlatList, StyleSheet, Text, View } from 'react-native';
 
 import { fetchMeals } from '../api';
 import MealRow from '../components/MealRow';
@@ -24,6 +24,8 @@ export default function ListScreen({ navigation }) {
             onPress={() => navigation.navigate('Detail', item)}
           />
         )}
+        ItemSeparatorComponent={() => <View style={styles.separator} />}
+        ListEmptyComponent={<Text style={styles.empty}>Tarif bulunamadı.</Text>}
       />
     </View>
   );
@@ -33,5 +35,15 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#f8fafc',
+  },
+  separator: {
+    height: 1,
+    marginLeft: 84,
+    backgroundColor: '#e2e8f0',
+  },
+  empty: {
+    padding: 32,
+    textAlign: 'center',
+    color: '#94a3b8',
   },
 });
