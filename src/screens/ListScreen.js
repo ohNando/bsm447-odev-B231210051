@@ -1,20 +1,27 @@
-import { Button, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { FlatList, StyleSheet, Text, View } from 'react-native';
 
-// Liste ekranı: ileride API'den İtalyan yemeklerini çekip listeleyecek.
-// Şimdilik navigasyonu denemek için örnek bir tarife gidiyor.
+import { fetchMeals } from '../api';
+
+// Liste ekranı: API'den İtalyan yemeklerini çekip listeler.
 export default function ListScreen({ navigation }) {
+  const [meals, setMeals] = useState([]);
+
+  // Ekran ilk açıldığında veriyi bir kez çek.
+  useEffect(() => {
+    fetchMeals().then(setMeals);
+  }, []);
+
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>İtalyan yemekleri burada listelenecek.</Text>
-      <Button
-        title="Örnek tarifi aç"
-        color="#b91c1c"
-        onPress={() =>
-          navigation.navigate('Detail', {
-            idMeal: '52982',
-            strMeal: 'Spaghetti alla Carbonara',
-          })
-        }
+      <FlatList
+        data={meals}
+        keyExtractor={(item) => item.idMeal}
+        renderItem={({ item }) => (
+          <View style={styles.row}>
+            <Text style={styles.rowTitle}>{item.strMeal}</Text>
+          </View>
+        )}
       />
     </View>
   );
@@ -23,13 +30,16 @@ export default function ListScreen({ navigation }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 12,
     backgroundColor: '#f8fafc',
   },
-  text: {
+  row: {
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    backgroundColor: '#fff',
+  },
+  rowTitle: {
     fontSize: 16,
-    color: '#475569',
+    fontWeight: '600',
+    color: '#0f172a',
   },
 });
