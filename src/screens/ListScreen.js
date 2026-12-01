@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { FlatList, StyleSheet, View } from 'react-native';
 
 import { fetchMeals } from '../api';
+import MealRow from '../components/MealRow';
 
 // Liste ekranı: API'den İtalyan yemeklerini çekip listeler.
 export default function ListScreen({ navigation }) {
@@ -18,9 +19,10 @@ export default function ListScreen({ navigation }) {
         data={meals}
         keyExtractor={(item) => item.idMeal}
         renderItem={({ item }) => (
-          <View style={styles.row}>
-            <Text style={styles.rowTitle}>{item.strMeal}</Text>
-          </View>
+          <MealRow
+            meal={item}
+            onPress={() => navigation.navigate('Detail', item)}
+          />
         )}
       />
     </View>
@@ -31,15 +33,5 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#f8fafc',
-  },
-  row: {
-    paddingVertical: 14,
-    paddingHorizontal: 16,
-    backgroundColor: '#fff',
-  },
-  rowTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#0f172a',
   },
 });
