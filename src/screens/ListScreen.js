@@ -8,6 +8,7 @@ import MealRow from '../components/MealRow';
 export default function ListScreen({ navigation }) {
   const [meals, setMeals] = useState([]);
   const [query, setQuery] = useState('');
+  const [sortAsc, setSortAsc] = useState(true); // true: A→Z, false: Z→A
 
   // Ekran ilk açıldığında veriyi bir kez çek.
   useEffect(() => {
