@@ -26,6 +26,8 @@ export default function ListScreen({ navigation }) {
         placeholder="Tarif ara..."
         value={query}
         onChangeText={setQuery}
+        autoCorrect={false}
+        autoCapitalize="none"
       />
       <FlatList
         data={filtered}
