@@ -14,6 +14,11 @@ export default function ListScreen({ navigation }) {
     fetchMeals().then(setMeals);
   }, []);
 
+  // Arama büyük/küçük harfe duyarsız: ikisini de küçük harfe çevirip karşılaştır.
+  const filtered = meals.filter((meal) =>
+    meal.strMeal.toLowerCase().includes(query.toLowerCase())
+  );
+
   return (
     <View style={styles.container}>
       <TextInput
@@ -23,7 +28,7 @@ export default function ListScreen({ navigation }) {
         onChangeText={setQuery}
       />
       <FlatList
-        data={meals}
+        data={filtered}
         keyExtractor={(item) => item.idMeal}
         renderItem={({ item }) => (
           <MealRow
