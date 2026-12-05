@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { FlatList, StyleSheet, Text, TextInput, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { fetchMeals } from '../api';
 import MealRow from '../components/MealRow';
@@ -29,14 +29,23 @@ export default function ListScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
-      <TextInput
-        style={styles.search}
-        placeholder="Tarif ara..."
-        value={query}
-        onChangeText={setQuery}
-        autoCorrect={false}
-        autoCapitalize="none"
-      />
+      <View style={styles.toolbar}>
+        <TextInput
+          style={styles.search}
+          placeholder="Tarif ara..."
+          value={query}
+          onChangeText={setQuery}
+          autoCorrect={false}
+          autoCapitalize="none"
+        />
+        {/* Düğmenin yazısı o anki sırayı gösterir; basınca sıra tersine döner. */}
+        <Pressable
+          style={styles.sortButton}
+          onPress={() => setSortAsc(!sortAsc)}
+        >
+          <Text style={styles.sortText}>{sortAsc ? 'A→Z' : 'Z→A'}</Text>
+        </Pressable>
+      </View>
       <FlatList
         data={sorted}
         keyExtractor={(item) => item.idMeal}
@@ -58,15 +67,32 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#f8fafc',
   },
-  search: {
+  toolbar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
     margin: 16,
     marginBottom: 8,
+  },
+  search: {
+    flex: 1,
     paddingHorizontal: 12,
     paddingVertical: 10,
     borderRadius: 10,
     borderWidth: 1,
     borderColor: '#e2e8f0',
     backgroundColor: '#fff',
+    fontSize: 15,
+  },
+  sortButton: {
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: 10,
+    backgroundColor: '#b91c1c',
+  },
+  sortText: {
+    color: '#fff',
+    fontWeight: '700',
     fontSize: 15,
   },
   separator: {
