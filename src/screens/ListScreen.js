@@ -20,6 +20,13 @@ export default function ListScreen({ navigation }) {
     meal.strMeal.toLowerCase().includes(query.toLowerCase())
   );
 
+  // Ek kural 2: filtrelenmiş listenin KOPYASINI ada göre sırala (asıl veri bozulmaz).
+  const sorted = [...filtered].sort((a, b) =>
+    sortAsc
+      ? a.strMeal.localeCompare(b.strMeal)
+      : b.strMeal.localeCompare(a.strMeal)
+  );
+
   return (
     <View style={styles.container}>
       <TextInput
@@ -31,7 +38,7 @@ export default function ListScreen({ navigation }) {
         autoCapitalize="none"
       />
       <FlatList
-        data={filtered}
+        data={sorted}
         keyExtractor={(item) => item.idMeal}
         renderItem={({ item }) => (
           <MealRow
