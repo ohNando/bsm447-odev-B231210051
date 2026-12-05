@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { FlatList, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { fetchMeals } from '../api';
 import MealRow from '../components/MealRow';
@@ -7,6 +7,7 @@ import MealRow from '../components/MealRow';
 // Liste ekranı: API'den İtalyan yemeklerini çekip listeler.
 export default function ListScreen({ navigation }) {
   const [meals, setMeals] = useState([]);
+  const [query, setQuery] = useState('');
 
   // Ekran ilk açıldığında veriyi bir kez çek.
   useEffect(() => {
@@ -15,6 +16,12 @@ export default function ListScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
+      <TextInput
+        style={styles.search}
+        placeholder="Tarif ara..."
+        value={query}
+        onChangeText={setQuery}
+      />
       <FlatList
         data={meals}
         keyExtractor={(item) => item.idMeal}
@@ -35,6 +42,17 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#f8fafc',
+  },
+  search: {
+    margin: 16,
+    marginBottom: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#e2e8f0',
+    backgroundColor: '#fff',
+    fontSize: 15,
   },
   separator: {
     height: 1,
