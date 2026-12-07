@@ -24,6 +24,13 @@ export default function DetailScreen({ route }) {
           {meal.strCategory} · {meal.strArea}
         </Text>
       )}
+
+      {meal && (
+        <>
+          <Text style={styles.section}>Hazırlanışı</Text>
+          <Text style={styles.body}>{meal.strInstructions}</Text>
+        </>
+      )}
     </ScrollView>
   );
 }
@@ -53,5 +60,17 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#64748b',
     marginTop: 4,
+  },
+  section: {
+    fontSize: 17,
+    fontWeight: '700',
+    color: '#0f172a',
+    marginTop: 20,
+    marginBottom: 8,
+  },
+  body: {
+    fontSize: 15,
+    lineHeight: 22,
+    color: '#334155',
   },
 });
