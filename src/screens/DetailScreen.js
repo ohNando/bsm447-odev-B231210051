@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Image, ScrollView, StyleSheet, Text } from 'react-native';
+import { Image, Linking, Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 
 import { buildIngredients, fetchMealDetail } from '../api';
 
@@ -24,6 +24,16 @@ export default function DetailScreen({ route }) {
           {meal.strCategory} · {meal.strArea}
         </Text>
       )}
+
+      {/* strYoutube doluysa videoyu YouTube'da aç. */}
+      {meal?.strYoutube ? (
+        <Pressable
+          style={styles.videoButton}
+          onPress={() => Linking.openURL(meal.strYoutube)}
+        >
+          <Text style={styles.videoText}>▶ Videoyu aç</Text>
+        </Pressable>
+      ) : null}
 
       {meal && (
         <>
@@ -71,6 +81,18 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#64748b',
     marginTop: 4,
+  },
+  videoButton: {
+    marginTop: 16,
+    paddingVertical: 12,
+    borderRadius: 10,
+    alignItems: 'center',
+    backgroundColor: '#b91c1c',
+  },
+  videoText: {
+    color: '#fff',
+    fontWeight: '700',
+    fontSize: 15,
   },
   section: {
     fontSize: 17,
