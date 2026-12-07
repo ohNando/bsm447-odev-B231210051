@@ -17,3 +17,17 @@ export async function fetchMealDetail(idMeal) {
   const data = await response.json();
   return data.meals ? data.meals[0] : null;
 }
+
+// Konuya özel beklenti: strIngredient1..20 ve strMeasure1..20 alanlarından
+// boş olmayanları döngüyle birleştirip "320g – Spaghetti" gibi bir dizi yap.
+export function buildIngredients(meal) {
+  const list = [];
+  for (let i = 1; i <= 20; i++) {
+    const ingredient = (meal[`strIngredient${i}`] ?? '').trim();
+    const measure = (meal[`strMeasure${i}`] ?? '').trim();
+    if (ingredient) {
+      list.push(measure ? `${measure} – ${ingredient}` : ingredient);
+    }
+  }
+  return list;
+}
