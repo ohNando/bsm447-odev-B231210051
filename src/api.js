@@ -24,7 +24,8 @@ export function buildIngredients(meal) {
   const list = [];
   for (let i = 1; i <= 20; i++) {
     const ingredient = (meal[`strIngredient${i}`] ?? '').trim();
-    const measure = (meal[`strMeasure${i}`] ?? '').trim();
+    // "1  bunch" gibi çift boşlukları tek boşluğa indir.
+    const measure = (meal[`strMeasure${i}`] ?? '').trim().replace(/\s+/g, ' ');
     if (ingredient) {
       list.push(measure ? `${measure} – ${ingredient}` : ingredient);
     }
