@@ -1,31 +1,37 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { ScrollView, StyleSheet, Text } from 'react-native';
 
-// Detay ekranı: seçilen yemeğin kimliğini route.params ile alır.
+import { fetchMealDetail } from '../api';
+
+// Detay ekranı: seçilen yemeğin kimliğini route.params ile alır,
+// sonra o kimlikle tarifin ayrıntısını çeker.
 export default function DetailScreen({ route }) {
   const { idMeal, strMeal } = route.params;
+  const [meal, setMeal] = useState(null);
+
+  useEffect(() => {
+    fetchMealDetail(idMeal).then(setMeal);
+  }, [idMeal]);
 
   return (
-    <View style={styles.container}>
+    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <Text style={styles.title}>{strMeal}</Text>
-      <Text style={styles.meta}>Kimlik: {idMeal}</Text>
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 16,
     backgroundColor: '#f8fafc',
+  },
+  content: {
+    padding: 16,
+    paddingBottom: 32,
   },
   title: {
     fontSize: 22,
     fontWeight: '700',
     color: '#0f172a',
-  },
-  meta: {
-    fontSize: 13,
-    color: '#64748b',
-    marginTop: 4,
   },
 });
