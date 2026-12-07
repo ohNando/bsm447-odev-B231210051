@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Image, Linking, Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
 import { buildIngredients, fetchMealDetail } from '../api';
 
 // Detay ekranı: seçilen yemeğin kimliğini route.params ile alır,
@@ -8,13 +10,21 @@ import { buildIngredients, fetchMealDetail } from '../api';
 export default function DetailScreen({ route }) {
   const { idMeal, strMeal, strMealThumb } = route.params;
   const [meal, setMeal] = useState(null);
+  // Telefonun alttaki gezinme tuşlarının yüksekliği; yazı altında kalmasın.
+  const insets = useSafeAreaInsets();
 
   useEffect(() => {
     fetchMealDetail(idMeal).then(setMeal);
   }, [idMeal]);
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={[
+        styles.content,
+        { paddingBottom: insets.bottom + 32 },
+      ]}
+    >
       <Image source={{ uri: strMealThumb }} style={styles.image} />
       <Text style={styles.title}>{strMeal}</Text>
 
@@ -63,7 +73,6 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: 16,
-    paddingBottom: 32,
   },
   image: {
     width: '100%',
