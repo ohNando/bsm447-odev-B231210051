@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Image, ScrollView, StyleSheet, Text } from 'react-native';
 
-import { fetchMealDetail } from '../api';
+import { buildIngredients, fetchMealDetail } from '../api';
 
 // Detay ekranı: seçilen yemeğin kimliğini route.params ile alır,
 // sonra o kimlikle tarifin ayrıntısını çeker.
@@ -23,6 +23,17 @@ export default function DetailScreen({ route }) {
         <Text style={styles.meta}>
           {meal.strCategory} · {meal.strArea}
         </Text>
+      )}
+
+      {meal && (
+        <>
+          <Text style={styles.section}>Malzemeler</Text>
+          {buildIngredients(meal).map((line, index) => (
+            <Text key={index} style={styles.ingredient}>
+              • {line}
+            </Text>
+          ))}
+        </>
       )}
 
       {meal && (
@@ -67,6 +78,11 @@ const styles = StyleSheet.create({
     color: '#0f172a',
     marginTop: 20,
     marginBottom: 8,
+  },
+  ingredient: {
+    fontSize: 15,
+    color: '#334155',
+    paddingVertical: 2,
   },
   body: {
     fontSize: 15,
