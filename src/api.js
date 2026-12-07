@@ -9,3 +9,11 @@ export async function fetchMeals() {
   // Geçersiz bir parametrede API { meals: null } döner; boş dizi verelim.
   return data.meals ?? [];
 }
+
+// Detay: liste isteği sadece ad/görsel/kimlik döndürür,
+// tarifin ayrıntısı için kimlikle ikinci bir istek gerekir.
+export async function fetchMealDetail(idMeal) {
+  const response = await fetch(`${BASE_URL}/lookup.php?i=${idMeal}`);
+  const data = await response.json();
+  return data.meals ? data.meals[0] : null;
+}
