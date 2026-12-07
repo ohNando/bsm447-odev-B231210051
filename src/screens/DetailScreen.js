@@ -17,6 +17,13 @@ export default function DetailScreen({ route }) {
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <Image source={{ uri: strMealThumb }} style={styles.image} />
       <Text style={styles.title}>{strMeal}</Text>
+
+      {/* Ayrıntı gelene kadar meal null; gelince bilgileri göster. */}
+      {meal && (
+        <Text style={styles.meta}>
+          {meal.strCategory} · {meal.strArea}
+        </Text>
+      )}
     </ScrollView>
   );
 }
@@ -41,5 +48,10 @@ const styles = StyleSheet.create({
     fontSize: 22,
     fontWeight: '700',
     color: '#0f172a',
+  },
+  meta: {
+    fontSize: 14,
+    color: '#64748b',
+    marginTop: 4,
   },
 });
