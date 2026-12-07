@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, Text } from 'react-native';
+import { Image, ScrollView, StyleSheet, Text } from 'react-native';
 
 import { fetchMealDetail } from '../api';
 
 // Detay ekranı: seçilen yemeğin kimliğini route.params ile alır,
 // sonra o kimlikle tarifin ayrıntısını çeker.
 export default function DetailScreen({ route }) {
-  const { idMeal, strMeal } = route.params;
+  const { idMeal, strMeal, strMealThumb } = route.params;
   const [meal, setMeal] = useState(null);
 
   useEffect(() => {
@@ -15,6 +15,7 @@ export default function DetailScreen({ route }) {
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <Image source={{ uri: strMealThumb }} style={styles.image} />
       <Text style={styles.title}>{strMeal}</Text>
     </ScrollView>
   );
@@ -28,6 +29,13 @@ const styles = StyleSheet.create({
   content: {
     padding: 16,
     paddingBottom: 32,
+  },
+  image: {
+    width: '100%',
+    aspectRatio: 1,
+    borderRadius: 12,
+    marginBottom: 16,
+    backgroundColor: '#e2e8f0',
   },
   title: {
     fontSize: 22,
