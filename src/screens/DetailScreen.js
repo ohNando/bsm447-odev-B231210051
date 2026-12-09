@@ -21,6 +21,16 @@ export default function DetailScreen({ route }) {
     isSaved(idMeal).then(setSaved);
   }, [idMeal]);
 
+  // Kayıtlıysa çıkar, değilse kaydet; sonra düğmenin durumunu güncelle.
+  async function toggleSave() {
+    if (saved) {
+      await removeMeal(idMeal);
+    } else {
+      await saveMeal({ idMeal, strMeal, strMealThumb });
+    }
+    setSaved(!saved);
+  }
+
   return (
     <ScrollView
       style={styles.container}
@@ -38,6 +48,15 @@ export default function DetailScreen({ route }) {
           {meal.strCategory} · {meal.strArea}
         </Text>
       )}
+
+      <Pressable
+        style={[styles.saveButton, saved && styles.saveButtonActive]}
+        onPress={toggleSave}
+      >
+        <Text style={[styles.saveText, saved && styles.saveTextActive]}>
+          {saved ? 'Kaydedilenlerden çıkar' : 'Kaydet'}
+        </Text>
+      </Pressable>
 
       {/* strYoutube doluysa videoyu YouTube'da aç. */}
       {meal?.strYoutube ? (
@@ -94,6 +113,26 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#64748b',
     marginTop: 4,
+  },
+  saveButton: {
+    marginTop: 16,
+    paddingVertical: 12,
+    borderRadius: 10,
+    alignItems: 'center',
+    borderWidth: 2,
+    borderColor: '#b91c1c',
+    backgroundColor: '#fff',
+  },
+  saveButtonActive: {
+    borderColor: '#64748b',
+  },
+  saveText: {
+    color: '#b91c1c',
+    fontWeight: '700',
+    fontSize: 15,
+  },
+  saveTextActive: {
+    color: '#64748b',
   },
   videoButton: {
     marginTop: 16,
