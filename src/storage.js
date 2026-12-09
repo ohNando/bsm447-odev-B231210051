@@ -21,3 +21,16 @@ export async function saveMeal(meal) {
     await AsyncStorage.setItem(KEY, JSON.stringify(list));
   }
 }
+
+// Yemeği kayıtlardan çıkar.
+export async function removeMeal(idMeal) {
+  const list = await getSaved();
+  const next = list.filter((item) => item.idMeal !== idMeal);
+  await AsyncStorage.setItem(KEY, JSON.stringify(next));
+}
+
+// Bu yemek kayıtlı mı?
+export async function isSaved(idMeal) {
+  const list = await getSaved();
+  return list.some((item) => item.idMeal === idMeal);
+}
