@@ -4,17 +4,21 @@ import { Image, Linking, Pressable, ScrollView, StyleSheet, Text } from 'react-n
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { buildIngredients, fetchMealDetail } from '../api';
+import { isSaved, removeMeal, saveMeal } from '../storage';
 
 // Detay ekranı: seçilen yemeğin kimliğini route.params ile alır,
 // sonra o kimlikle tarifin ayrıntısını çeker.
 export default function DetailScreen({ route }) {
   const { idMeal, strMeal, strMealThumb } = route.params;
   const [meal, setMeal] = useState(null);
+  const [saved, setSaved] = useState(false);
   // Telefonun alttaki gezinme tuşlarının yüksekliği; yazı altında kalmasın.
   const insets = useSafeAreaInsets();
 
   useEffect(() => {
     fetchMealDetail(idMeal).then(setMeal);
+    // Ekran açılınca bu yemeğin kayıtlı olup olmadığını oku.
+    isSaved(idMeal).then(setSaved);
   }, [idMeal]);
 
   return (
