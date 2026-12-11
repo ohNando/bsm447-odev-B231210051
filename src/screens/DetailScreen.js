@@ -1,5 +1,13 @@
 import { useEffect, useState } from 'react';
-import { Image, Linking, Pressable, ScrollView, StyleSheet, Text } from 'react-native';
+import {
+  ActivityIndicator,
+  Image,
+  Linking,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+} from 'react-native';
 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -12,11 +20,22 @@ export default function DetailScreen({ route }) {
   const { idMeal, strMeal, strMealThumb } = route.params;
   const [meal, setMeal] = useState(null);
   const [saved, setSaved] = useState(false);
+  const [error, setError] = useState(false);
   // Telefonun alttaki gezinme tuşlarının yüksekliği; yazı altında kalmasın.
   const insets = useSafeAreaInsets();
 
+  // Ayrıntıyı çek; internet yoksa hata durumuna geç (uygulama çökmez).
+  async function loadDetail() {
+    setError(false);
+    try {
+      setMeal(await fetchMealDetail(idMeal));
+    } catch (e) {
+      setError(true);
+    }
+  }
+
   useEffect(() => {
-    fetchMealDetail(idMeal).then(setMeal);
+    loadDetail();
     // Ekran açılınca bu yemeğin kayıtlı olup olmadığını oku.
     isSaved(idMeal).then(setSaved);
   }, [idMeal]);
@@ -41,6 +60,19 @@ export default function DetailScreen({ route }) {
     >
       <Image source={{ uri: strMealThumb }} style={styles.image} />
       <Text style={styles.title}>{strMeal}</Text>
+
+      {/* Ayrıntı gelene kadar gösterge, hata olursa mesaj + Tekrar dene. */}
+      {!meal && !error && (
+        <ActivityIndicator style={styles.loader} size="large" color="#b91c1c" />
+      )}
+      {error && (
+        <>
+          <Text style={styles.errorText}>Bağlantı yok. Tarif yüklenemedi.</Text>
+          <Pressable style={styles.videoButton} onPress={loadDetail}>
+            <Text style={styles.videoText}>Tekrar dene</Text>
+          </Pressable>
+        </>
+      )}
 
       {/* Ayrıntı gelene kadar meal null; gelince bilgileri göster. */}
       {meal && (
@@ -113,6 +145,14 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#64748b',
     marginTop: 4,
+  },
+  loader: {
+    marginTop: 24,
+  },
+  errorText: {
+    marginTop: 16,
+    fontSize: 15,
+    color: '#b91c1c',
   },
   saveButton: {
     marginTop: 16,
