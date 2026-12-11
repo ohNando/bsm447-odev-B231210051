@@ -66,6 +66,9 @@ export default function ListScreen({ navigation }) {
     return (
       <View style={styles.center}>
         <Text style={styles.info}>Bağlantı yok. İnternetini kontrol et.</Text>
+        <Pressable style={styles.sortButton} onPress={load}>
+          <Text style={styles.sortText}>Tekrar dene</Text>
+        </Pressable>
       </View>
     );
   }
