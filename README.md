@@ -67,6 +67,17 @@ npx expo start
 
 Scan the QR code with **Expo Go** on an Android phone (same Wi-Fi network, or use `npx expo start --tunnel`).
 
+## Building the APK
+
+The APK is built in the cloud with [EAS Build](https://docs.expo.dev/build/introduction/) using the `preview` profile in `eas.json`, which outputs an installable `.apk`:
+
+```bash
+npx eas-cli@latest login
+npm run build:apk
+```
+
+When the build finishes, EAS prints a download link; open it on the Android phone and install the APK.
+
 ## Screenshots
 
 _Coming soon._
