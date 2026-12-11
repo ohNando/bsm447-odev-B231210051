@@ -31,6 +31,28 @@ La Cucina is a React Native + Expo app that lists, searches and sorts (A→Z / Z
 
 Navigation: **List** and **Saved** live in a **Bottom Tab Navigator**; **Detail** is pushed by a **Native Stack Navigator** above the tabs.
 
+## Features
+
+- **Search:** case-insensitive filtering by meal name while typing.
+- **Sorting (extra rule 2):** a button toggles A→Z / Z→A; its label always shows the current order. A copy of the list is sorted, so the original data is never mutated.
+- **Ingredients:** `strIngredient1…20` and `strMeasure1…20` are combined in a loop into lines like `320g – Spaghetti`; empty slots are skipped.
+- **Video:** if `strYoutube` is present, a "Videoyu aç" button opens it with `Linking.openURL`.
+- **Favorites:** save / remove from the detail screen; the Saved tab reloads on focus and survives app restarts (AsyncStorage key `saved_meals`).
+- **Loading & errors:** a spinner while fetching; when offline the app shows a message with a "Tekrar dene" (retry) button instead of crashing.
+
+## Project Structure
+
+```
+App.js                       Navigation container entry point
+src/navigation.js            Bottom tabs (List, Saved) + stack (Detail)
+src/api.js                   TheMealDB requests and ingredient builder
+src/storage.js               AsyncStorage helpers for saved meals
+src/components/MealRow.js    Shared list row (thumbnail + name)
+src/screens/ListScreen.js    Fetch, search, A→Z / Z→A sort
+src/screens/DetailScreen.js  Detail request, ingredients, video, save button
+src/screens/SavedScreen.js   Saved meals list
+```
+
 ## API
 
 - List: `https://www.themealdb.com/api/json/v1/1/filter.php?a=Italian`
