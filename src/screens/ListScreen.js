@@ -18,13 +18,21 @@ export default function ListScreen({ navigation }) {
   const [query, setQuery] = useState('');
   const [sortAsc, setSortAsc] = useState(true); // true: A→Z, false: Z→A
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
   // Veriyi çek; bitince yükleniyor durumunu kapat.
+  // İnternet yoksa fetch hata fırlatır; uygulama çökmesin, hata ekranı gösterilsin.
   async function load() {
     setLoading(true);
-    const data = await fetchMeals();
-    setMeals(data);
-    setLoading(false);
+    setError(false);
+    try {
+      const data = await fetchMeals();
+      setMeals(data);
+    } catch (e) {
+      setError(true);
+    } finally {
+      setLoading(false);
+    }
   }
 
   // Ekran ilk açıldığında veriyi bir kez çek.
@@ -50,6 +58,14 @@ export default function ListScreen({ navigation }) {
       <View style={styles.center}>
         <ActivityIndicator size="large" color="#b91c1c" />
         <Text style={styles.info}>Yükleniyor...</Text>
+      </View>
+    );
+  }
+
+  if (error) {
+    return (
+      <View style={styles.center}>
+        <Text style={styles.info}>Bağlantı yok. İnternetini kontrol et.</Text>
       </View>
     );
   }
