@@ -16,7 +16,8 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "package": "com.b231210051.lacucina"
+      "package": "com.b231210051.lacucina",
+      "versionCode": 1
     },
     "web": {
       "favicon": "./assets/favicon.png"
