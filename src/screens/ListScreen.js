@@ -1,5 +1,13 @@
 import { useEffect, useState } from 'react';
-import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import {
+  ActivityIndicator,
+  FlatList,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 
 import { fetchMeals } from '../api';
 import MealRow from '../components/MealRow';
@@ -9,10 +17,19 @@ export default function ListScreen({ navigation }) {
   const [meals, setMeals] = useState([]);
   const [query, setQuery] = useState('');
   const [sortAsc, setSortAsc] = useState(true); // true: A→Z, false: Z→A
+  const [loading, setLoading] = useState(true);
+
+  // Veriyi çek; bitince yükleniyor durumunu kapat.
+  async function load() {
+    setLoading(true);
+    const data = await fetchMeals();
+    setMeals(data);
+    setLoading(false);
+  }
 
   // Ekran ilk açıldığında veriyi bir kez çek.
   useEffect(() => {
-    fetchMeals().then(setMeals);
+    load();
   }, []);
 
   // Arama büyük/küçük harfe duyarsız: ikisini de küçük harfe çevirip karşılaştır.
@@ -26,6 +43,16 @@ export default function ListScreen({ navigation }) {
       ? a.strMeal.localeCompare(b.strMeal)
       : b.strMeal.localeCompare(a.strMeal)
   );
+
+  // Veri gelene kadar ortada dönen bir gösterge.
+  if (loading) {
+    return (
+      <View style={styles.center}>
+        <ActivityIndicator size="large" color="#b91c1c" />
+        <Text style={styles.info}>Yükleniyor...</Text>
+      </View>
+    );
+  }
 
   return (
     <View style={styles.container}>
@@ -66,6 +93,19 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#f8fafc',
+  },
+  center: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 12,
+    padding: 24,
+    backgroundColor: '#f8fafc',
+  },
+  info: {
+    fontSize: 15,
+    color: '#475569',
+    textAlign: 'center',
   },
   toolbar: {
     flexDirection: 'row',
