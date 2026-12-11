@@ -100,6 +100,7 @@ export default function DetailScreen({ route }) {
         </Pressable>
       ) : null}
 
+      {/* Malzemeler ve hazırlanış, ayrıntı geldikten sonra birlikte gösterilir. */}
       {meal && (
         <>
           <Text style={styles.section}>Malzemeler</Text>
@@ -108,11 +109,7 @@ export default function DetailScreen({ route }) {
               • {line}
             </Text>
           ))}
-        </>
-      )}
 
-      {meal && (
-        <>
           <Text style={styles.section}>Hazırlanışı</Text>
           <Text style={styles.body}>{meal.strInstructions}</Text>
         </>
