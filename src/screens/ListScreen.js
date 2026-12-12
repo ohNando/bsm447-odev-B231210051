@@ -79,6 +79,7 @@ export default function ListScreen({ navigation }) {
         <TextInput
           style={styles.search}
           placeholder="Tarif ara..."
+          placeholderTextColor="#94a3b8"
           value={query}
           onChangeText={setQuery}
           autoCorrect={false}
