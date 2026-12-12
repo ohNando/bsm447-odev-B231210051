@@ -89,4 +89,4 @@ More: [ingredients and instructions](img/03-detail-instructions.jpeg)
 ## Downloads
 
 - APK (Android, EAS preview build): [build page](https://expo.dev/accounts/ohnando/projects/la-cucina/builds/3a8302d9-8d21-45eb-9a65-cbdb8f31f87b) · [direct download](https://expo.dev/artifacts/eas/D1aMa8fa5vQu294b9giUkatgR_iZTl2M9O7ZvbB-gmA.apk)
-- Demo video (≤ 1 min): _coming soon_
+- Demo video (≤ 1 min): [Google Drive](https://drive.google.com/file/d/1udO5fGaCZswjzFunr2rFGRMsFNVFGYlc/view?usp=sharing)
