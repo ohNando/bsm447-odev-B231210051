@@ -80,7 +80,11 @@ When the build finishes, EAS prints a download link; open it on the Android phon
 
 ## Screenshots
 
-_Coming soon._
+| List (A→Z sorting, search) | Detail | Detail (saved) | Saved tab |
+|---|---|---|---|
+| <img src="img/01-list.jpeg" width="200"> | <img src="img/02-detail.jpeg" width="200"> | <img src="img/04-detail-saved.jpeg" width="200"> | <img src="img/05-saved.jpeg" width="200"> |
+
+More: [ingredients and instructions](img/03-detail-instructions.jpeg)
 
 ## Downloads
 
