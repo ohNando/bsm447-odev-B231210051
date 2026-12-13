@@ -21,6 +21,19 @@ La Cucina is a React Native + Expo app that lists, searches and sorts (A→Z / Z
 | **Extra rule** | 2 · A→Z / Z→A sorting (the button toggles the order and its label shows the current order) |
 | **Persistence** | AsyncStorage (`@react-native-async-storage/async-storage`) |
 
+## Requirements Checklist
+
+- [x] Expo (SDK 58) + JavaScript, works in Expo Go (`npx expo-doctor` passes)
+- [x] Data fetched from the API at runtime with `fetch` + `useEffect`
+- [x] `FlatList` with `keyExtractor` on every list
+- [x] Case-insensitive search with `TextInput`
+- [x] React Navigation: Bottom Tabs + Native Stack, detail receives the meal via `route.params` (no global state)
+- [x] Topic-specific expectation: ingredient list built from numbered fields, "Videoyu aç" button
+- [x] Extra rule 2: A→Z / Z→A sort button
+- [x] Persistent favorites with AsyncStorage
+- [x] Custom app name and icon (`app.json`)
+- [x] APK built with `eas build -p android --profile preview`
+
 ## Screens
 
 | Screen | What it does |
