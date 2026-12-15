@@ -89,6 +89,7 @@ export default function ListScreen({ navigation }) {
         <Pressable
           style={styles.sortButton}
           onPress={() => setSortAsc(!sortAsc)}
+          accessibilityLabel={sortAsc ? 'Sıralama A→Z' : 'Sıralama Z→A'}
         >
           <Text style={styles.sortText}>{sortAsc ? 'A→Z' : 'Z→A'}</Text>
         </Pressable>
