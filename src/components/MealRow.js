@@ -6,7 +6,9 @@ export default function MealRow({ meal, onPress }) {
     <Pressable style={styles.row} onPress={onPress}>
       <Image source={{ uri: meal.strMealThumb }} style={styles.thumb} />
       <View style={styles.texts}>
-        <Text style={styles.title}>{meal.strMeal}</Text>
+        <Text style={styles.title} numberOfLines={2}>
+          {meal.strMeal}
+        </Text>
       </View>
     </Pressable>
   );
